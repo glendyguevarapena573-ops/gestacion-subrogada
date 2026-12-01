@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestación subrogada en el Perú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#6b1a2e;
+  --wine-deep:#3d0c19;
+  --wine-soft:#8a2a40;
+  --blush:#f5dcd5;
+  --blush-2:#fbeeea;
+  --rose:#e3a09b;
+  --paper:#fdf7f4;
+  --ink:#2a1417;
+  --muted:#7a5b60;
+  --gold:#a9803a;
+  --gold-soft:#f2e6cc;
+  --ok:#2f6b4a;
+  --ok-soft:#e1efe6;
+  --display:"Cormorant Garamond",Garamond,Georgia,serif;
+  --text:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%236b1a2e' stroke-opacity='.08' stroke-width='1.2'%3E%3Ccircle cx='640' cy='120' r='90'/%3E%3Ccircle cx='640' cy='120' r='130'/%3E%3Ccircle cx='640' cy='120' r='170'/%3E%3Ccircle cx='640' cy='120' r='210'/%3E%3C/g%3E%3Cg fill='%236b1a2e' fill-opacity='.06'%3E%3Cpath d='M400 380C370 330 320 325 322 355C324 380 370 380 400 380Z'/%3E%3Cpath d='M400 380C430 330 480 325 478 355C476 380 430 380 400 380Z'/%3E%3Cpath d='M396 380L392 420L400 412L408 420L404 380Z'/%3E%3C/g%3E%3Cpath d='M0 700Q200 640 400 700T800 700' fill='none' stroke='%23a9803a' stroke-opacity='.18'/%3E%3Cpath d='M0 742Q200 682 400 742T800 742' fill='none' stroke='%23a9803a' stroke-opacity='.12'/%3E%3C/svg%3E") 0 0/800px 800px repeat,radial-gradient(1100px 640px at 8% -8%,#f7e1da 0,transparent 62%),radial-gradient(900px 620px at 102% 28%,#f2e4cc 0,transparent 58%),radial-gradient(800px 500px at 30% 100%,#f7e1da 0,transparent 60%),var(--paper);background-attachment:fixed;scroll-behavior:smooth}
+body{font-family:var(--text);color:var(--ink);background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");font-size:18px;line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px;border-radius:4px}
+svg{display:block}
+
+/* Ruler spine */
+.ruler{position:fixed;left:0;top:0;bottom:0;width:36px;background:var(--blush);border-right:1.5px solid var(--wine);z-index:5;overflow:hidden}
+.ruler::before{content:"";position:absolute;right:0;top:0;bottom:0;width:9px;background:repeating-linear-gradient(to bottom,var(--wine) 0 1px,transparent 1px 10px)}
+.ruler .fill{position:absolute;left:0;top:0;width:100%;height:0;background:rgba(107,26,46,.16)}
+.ruler .mark{position:absolute;left:5px;transform:translateY(-50%);font:500 10px/1 var(--mono);color:var(--wine)}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 24px 0 68px}
+
+/* Hero */
+.hero{position:relative;isolation:isolate;padding:56px 0 44px;text-align:center}
+.hero::before{content:"";position:absolute;left:50%;top:0;width:min(600px,110vw);aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,var(--blush) 0,var(--blush-2) 42%,transparent 70%);z-index:-1}
+.hero::after{content:"";position:absolute;inset:14px 4px;border:1px solid rgba(107,26,46,.16);pointer-events:none;z-index:-1}
+.bow{width:124px;height:auto;margin:0 auto}
+.kick{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
+.k1{font-family:var(--display);font-style:italic;font-weight:600;font-size:27px;color:var(--wine);line-height:1}
+.k2{font:500 11.5px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.k3{font-family:var(--display);font-weight:700;font-size:36px;color:var(--gold);line-height:1;margin-top:4px;letter-spacing:.14em}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(50px,11vw,86px);line-height:.96;letter-spacing:-.015em;color:var(--wine);margin:20px 0 16px;text-wrap:balance}
+h1 em{font-style:italic;font-weight:500;color:var(--wine-deep)}
+.lede{font-size:19px;line-height:1.6;max-width:500px;margin:0 auto;text-wrap:balance}
+.exp{display:inline-block;margin-top:26px;background:var(--wine);color:var(--blush-2);padding:18px 28px 16px;border-radius:2px;box-shadow:0 14px 26px -14px rgba(61,12,25,.7);font-family:var(--display);font-weight:700;font-size:28px;line-height:1;letter-spacing:.02em;position:relative}
+.exp::before,.exp::after{content:"";position:absolute;top:50%;width:14px;height:1px;background:var(--rose)}
+.exp::before{left:-22px}.exp::after{right:-22px}
+.exp small{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin-bottom:9px}
+.exp em{display:block;font-style:italic;font-weight:500;font-size:18px;color:var(--blush);margin-top:9px;letter-spacing:.01em}
+.hero-art{margin:34px auto 0;max-width:540px;width:100%;height:auto}
+.index{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:28px}
+.index a{text-decoration:none;font:500 11.5px/1 var(--mono);padding:10px 13px;border:1px solid var(--rose);border-radius:99px;color:var(--wine-deep);background:#fff;transition:background .2s,color .2s}
+.index a:hover,.index a:focus-visible{background:var(--wine);color:#fff;border-color:var(--wine)}
+.hint{margin-top:16px;font:500 11.5px/1.4 var(--mono);color:var(--muted);letter-spacing:.04em}
+
+/* Sections */
+section{padding:64px 0 10px;margin-top:40px;position:relative}
+section::before{content:"";position:absolute;left:-68px;right:-24px;top:0;height:1px;background:linear-gradient(90deg,transparent,#e9cfc7 15%,#e9cfc7 85%,transparent)}
+.sec-head{margin-bottom:22px}
+.sec-label{display:inline-flex;align-items:center;gap:10px;font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.sec-label::before{content:"";width:28px;height:1px;background:var(--gold)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(40px,7vw,54px);line-height:1;letter-spacing:-.01em;color:var(--wine);text-wrap:balance}
+h2 em{font-style:italic;font-weight:500;color:var(--gold)}
+h3{font-family:var(--display);font-weight:700;font-size:25px;line-height:1.08;color:var(--wine-deep);margin-bottom:6px}
+p{text-wrap:pretty}
+.muted{color:var(--muted)}
+.lead{font-family:var(--display);font-style:italic;font-weight:500;font-size:26px;line-height:1.28;color:var(--wine-deep);margin-bottom:22px;text-wrap:balance}
+.art{margin:6px 0 28px}
+.art svg{width:100%;height:auto}
+.panel{background:#fff;border:1px solid #ead2cb;border-radius:4px;padding:26px;box-shadow:0 1px 0 #ead2cb,0 18px 36px -28px rgba(61,12,25,.4)}
+
+/* Heart */
+.heart-zone{text-align:center}
+.heart-btn{position:relative;width:240px;height:220px;margin:6px auto 0;display:block}
+.heart-btn svg{width:100%;height:100%;overflow:visible;transition:transform .3s}
+.heart-btn:hover svg{transform:scale(1.03)}
+.heart-btn.beat svg{animation:beat .7s ease}
+@keyframes beat{0%{transform:scale(1)}30%{transform:scale(1.12)}60%{transform:scale(.98)}100%{transform:scale(1)}}
+.heart-btn .tap{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+.heart-reveal{margin:30px auto 0;max-width:520px;min-height:120px;display:grid;gap:10px;justify-items:center}
+.heart-reveal .word{font-family:var(--display);font-size:32px;font-weight:700;color:var(--wine);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.heart-reveal .word.on{opacity:1;transform:none}
+.heart-reveal .msg{font-size:17px;opacity:0;transition:opacity .6s .4s;max-width:440px}
+.heart-reveal .msg.on{opacity:1}
+.burst{position:fixed;pointer-events:none;font-size:18px;color:var(--rose);animation:float 1.4s ease-out forwards;z-index:9}
+@keyframes float{to{transform:translate(var(--dx),-140px) scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.heart-btn.beat svg,.burst{animation:none}.burst{display:none}#beam{transition:none!important}}
+
+/* 01 Timeline */
+.tl-card{background:#fff;border:1px solid #ead2cb;padding:28px 26px 24px;position:relative;overflow:hidden}
+.tl-card::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--gold-soft);opacity:.7}
+.track-wrap{position:relative;padding:0 18px;margin-top:6px;z-index:1}
+.track{position:relative;height:8px;border-radius:99px;background:#f1dcd5}
+.prog{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,var(--rose),var(--wine));transition:width .4s cubic-bezier(.3,.7,.3,1)}
+.dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--paper);border:3px solid var(--rose);transition:background .3s,border-color .3s,transform .3s}
+.dot[aria-pressed=true]{background:var(--wine);border-color:var(--wine);transform:translate(-50%,-50%) scale(1.15);box-shadow:0 0 0 6px rgba(107,26,46,.14)}
+.dot span{position:absolute;top:24px;left:50%;transform:translateX(-50%);font:500 11.5px/1 var(--mono);color:var(--muted);white-space:nowrap}
+.dot[aria-pressed=true] span{color:var(--wine);font-weight:500}
+.dot-ticks{height:44px}
+.age-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px}
+.age-big{font-family:var(--display);font-weight:700;font-size:118px;line-height:.8;color:var(--wine);font-variant-numeric:lining-nums}
+.age-big small{display:block;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--muted);margin-top:16px}
+.yr{font:500 26px/1 var(--mono);color:var(--gold);padding-bottom:6px}
+.stage{margin-top:20px;padding:16px 18px;background:var(--blush-2);border-left:4px solid var(--gold);font-size:18px;min-height:76px}
+.stage strong{font-weight:600;color:var(--wine-deep)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:linear-gradient(90deg,var(--wine) var(--p,0%),#ecd3cc var(--p,0%));margin-top:22px;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--paper);border:3px solid var(--wine);box-shadow:0 3px 8px rgba(61,12,25,.25)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--paper);border:3px solid var(--wine)}
+
+/* 02 Parties */
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.party{position:relative;padding:24px 22px 22px;overflow:hidden;transition:transform .25s}
+.party:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(61,12,25,.65)}
+.party .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px}
+.party .ic svg{width:26px;height:26px}
+.party .tag{font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:8px}
+.party h3{font-size:27px}
+.party p{font-size:16px;line-height:1.6}
+.party .n{position:absolute;right:14px;top:6px;font-family:var(--display);font-weight:700;font-size:82px;line-height:1;opacity:.12}
+.p-a{background:linear-gradient(160deg,#f5dcd5,#fbeeea);border:1px solid #ead2cb;color:var(--ink)}
+.p-a .ic{background:var(--wine);color:#fff}.p-a .tag{color:var(--wine)}.p-a .n{color:var(--wine)}
+.p-b{background:#fff;border:1px solid var(--rose);color:var(--ink)}
+.p-b .ic{background:var(--blush);color:var(--wine)}.p-b .tag{color:var(--gold)}.p-b .n{color:var(--rose)}
+.p-c{background:linear-gradient(160deg,var(--wine),var(--wine-deep));color:#fbeeea}
+.p-c .ic{background:var(--gold);color:#fff}.p-c .tag{color:var(--rose)}.p-c h3{color:#fff}.p-c .n{color:var(--rose)}.p-c p{color:#f4dcd6}
+.p-d{background:var(--gold-soft);border:1px solid #e3cf9f;color:var(--ink)}
+.p-d .ic{background:var(--gold);color:#fff}.p-d .tag{color:var(--wine)}.p-d .n{color:var(--gold)}
+
+/* 03 Concepts flip */
+.flips{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flip{perspective:1000px;height:186px;text-align:left}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip[aria-pressed=true] .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:20px;display:flex;flex-direction:column;justify-content:space-between;border-radius:2px}
+.front{background:#fff;border:1px solid #ead2cb;position:relative;overflow:hidden}
+.front::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:var(--blush);opacity:.8}
+.flip:nth-child(even) .front::after{background:var(--gold-soft)}
+.front b{font-family:var(--display);font-size:27px;line-height:1.02;color:var(--wine);font-weight:700;position:relative;z-index:1}
+.front span{font-size:15px;line-height:1.5;color:var(--muted);position:relative;z-index:1}
+.back{background:linear-gradient(160deg,var(--wine),var(--wine-deep));color:#fff;transform:rotateY(180deg)}
+.back p{font-size:16px;line-height:1.55}
+.back small,.front small{font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.back small{color:var(--rose)}
+.front small{color:var(--gold);position:relative;z-index:1}
+.flips-hint{font:500 11.5px/1 var(--mono);color:var(--muted);margin-bottom:16px;letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){.flip .inner{transition:none}}
+
+/* 04 Votes */
+.seats{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:6px}
+.seat{display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 0}
+.seat .ini{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:24px;background:var(--blush);color:var(--wine);border:2px solid var(--rose);transition:transform .25s,box-shadow .25s}
+.seat.core .ini{background:var(--gold);color:#fff;border-color:#8c6a2c}
+.seat .nm{font:500 11px/1.2 var(--mono);color:var(--muted);text-align:center}
+.seat:hover .ini{transform:translateY(-3px)}
+.seat[aria-pressed=true] .ini{box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--wine);transform:translateY(-3px)}
+.seat[aria-pressed=true] .nm{color:var(--wine);font-weight:500}
+.meter{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:22px 0 6px}
+.meter span{height:8px;border-radius:99px;background:#f1dcd5}
+.meter span.on{background:linear-gradient(90deg,var(--gold),#c79a4c)}
+.meter-cap{font:500 11.5px/1 var(--mono);color:var(--muted);letter-spacing:.04em;margin-bottom:18px}
+.readout{position:relative;background:var(--wine-deep);color:#fbece8;padding:26px 26px 24px;min-height:140px;overflow:hidden}
+.readout::before{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;border:1px solid rgba(243,206,199,.2);box-shadow:0 0 0 26px rgba(243,206,199,.04)}
+.readout .k{display:inline-block;font:500 10.5px/1 var(--mono);color:var(--wine-deep);background:var(--rose);padding:7px 10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.readout h3{color:#fff;font-size:30px}
+.readout p{font-size:17px;line-height:1.6;margin-top:6px;max-width:520px}
+.orders{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.orders li{background:#fff;border:1px solid #ead2cb;padding:18px 16px;font-size:15.5px;line-height:1.5;position:relative}
+.orders b{display:block;font-family:var(--display);font-size:44px;line-height:.9;color:var(--gold);margin-bottom:8px}
+.note{margin-top:24px;padding:18px 22px;font-family:var(--display);font-style:italic;font-size:23px;line-height:1.3;color:var(--wine-deep);background:var(--blush-2);border-left:4px solid var(--wine)}
+
+/* 05 Balance */
+.balance-panel{background:linear-gradient(180deg,#fff,var(--blush-2));border:1px solid #ead2cb;padding:24px 22px 26px;position:relative;overflow:hidden}
+.scale{width:100%;max-width:460px;margin:0 auto;display:block}
+#beam{transform-origin:200px 50px;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+.pans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;text-align:center}
+.pan-lbl{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.pan-lbl b{display:block;font-family:var(--display);font-size:38px;line-height:1;color:var(--wine);font-weight:700;letter-spacing:0;text-transform:none;font-variant-numeric:lining-nums}
+.pan-lbl.r b{color:var(--wine-deep)}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px}
+.sliders label{font:500 11px/1.4 var(--mono);color:var(--wine-deep);text-transform:uppercase;letter-spacing:.08em;display:block}
+.sliders input{width:100%;margin-top:12px;accent-color:var(--wine)}
+.sliders input.rose{accent-color:var(--rose)}
+.pill{display:block;margin:20px auto 0;max-width:520px;text-align:center;padding:16px 20px;font-family:var(--display);font-style:italic;font-weight:500;font-size:22px;line-height:1.25;color:var(--wine-deep);background:#fff;border:1px solid #ead2cb;text-wrap:balance;transition:background .4s,color .4s}
+.pill.heavy{background:var(--wine);color:#fff;border-color:var(--wine)}
+.pill.light{background:var(--ok-soft);color:var(--ok);border-color:#bcd9c6}
+.disclaimer{font:500 10.5px/1.5 var(--mono);color:var(--muted);text-align:center;letter-spacing:.02em;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.step{background:#fff;border:1px solid #ead2cb;padding:20px 18px 18px;position:relative;display:flex;flex-direction:column;gap:6px}
+.step .ic{width:44px;height:44px;border-radius:50%;background:var(--blush);color:var(--wine);display:grid;place-items:center;margin-bottom:6px}
+.step p{font-size:15.5px;line-height:1.55}
+.verdict{align-self:flex-start;margin-top:auto;font:500 11px/1 var(--mono);letter-spacing:.1em;padding:9px 11px;border-radius:99px;margin-top:10px}
+.verdict.yes{background:var(--ok-soft);color:var(--ok)}
+.verdict.no{background:var(--wine);color:#fff}
+
+/* 06 Postura */
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pc{position:relative;overflow:hidden;padding:26px 22px 24px;min-height:320px;display:flex;flex-direction:column;gap:12px;transition:transform .3s,box-shadow .3s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 26px 44px -28px rgba(61,12,25,.7)}
+.pc .big-n{position:absolute;right:12px;bottom:-14px;font-family:var(--display);font-weight:700;font-size:150px;line-height:1;opacity:.12}
+.pc .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px}
+.pc .ic svg{width:28px;height:28px}
+.pc p{font-size:16px;line-height:1.6}
+.pc.a{background:var(--wine);color:#fbece8}.pc.a h3{color:#fff}.pc.a .ic{background:var(--gold);color:#fff}.pc.a .big-n{color:var(--rose)}.pc.a p{color:#f4dcd6}
+.pc.b{background:var(--gold);color:#fff}.pc.b h3{color:#fff}.pc.b .ic{background:#fff;color:var(--gold)}.pc.b .big-n{color:#fff}.pc.b p{color:#fbf3e2}
+.pc.c{background:var(--blush);color:var(--wine-deep);border:1px solid var(--rose)}.pc.c .ic{background:var(--wine);color:#fff}.pc.c .big-n{color:var(--wine)}
+.pc h3{font-size:27px;line-height:1.05}
+
+/* 07 Checker */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;display:grid;grid-template-columns:40px 1fr 22px;gap:12px;align-items:center;background:#fff;border:1px solid #ead2cb;padding:14px;cursor:pointer;transition:background .25s,color .25s,transform .2s;font-size:15.5px;line-height:1.45}
+.tile:hover{transform:translateY(-2px)}
+.tile input{position:absolute;opacity:0;pointer-events:none}
+.tile .ti{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--blush);color:var(--wine);transition:background .25s,color .25s}
+.tile .ti svg{width:20px;height:20px}
+.tile .sw{width:22px;height:22px;border-radius:50%;border:2px solid var(--rose);transition:background .25s,border-color .25s}
+.tile:has(input:checked){background:var(--wine);color:#fbece8;border-color:var(--wine)}
+.tile:has(input:checked) .ti{background:var(--gold);color:#fff}
+.tile:has(input:checked) .sw{background:var(--gold);border-color:var(--gold)}
+.tile:has(input:focus-visible){outline:2px solid var(--wine);outline-offset:3px}
+.res{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:22px;padding:22px;background:var(--blush-2);border:1px dashed var(--rose)}
+.res.ok{background:var(--ok-soft);border-color:#9ccab0}
+.badge{width:104px;height:104px;border-radius:50%;border:3px double var(--wine);display:grid;place-items:center;text-align:center;font:500 10.5px/1.25 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--wine);transform:rotate(-8deg);background:#fff;padding:8px}
+.res.ok .badge{border-color:var(--ok);color:var(--ok)}
+.res h3{font-size:28px}
+.res p{font-size:16px;line-height:1.55}
+.law-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.law-mini div{background:#fff;border-top:3px solid var(--gold);padding:14px 12px;font-size:14px;line-height:1.5}
+.law-mini code{font:500 10.5px/1 var(--mono);color:var(--wine);display:block;margin-bottom:8px;letter-spacing:.04em}
+.disc2{font:500 10.5px/1.5 var(--mono);color:var(--muted);margin-top:16px;letter-spacing:.02em}
+
+/* Quiz */
+.quiz{display:grid;gap:12px}
+.q{background:#fff;border:1px solid #ead2cb;padding:22px 22px 18px}
+.qhead{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.qn{flex:0 0 auto;width:40px;height:40px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:20px}
+.q p.qt{font-family:var(--display);font-weight:700;font-size:25px;line-height:1.15;color:var(--wine-deep)}
+.opts{display:grid;gap:8px;margin-left:54px}
+.opts label{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid #ead2cb;cursor:pointer;font-size:16px;transition:background .2s}
+.opts label:hover{background:var(--blush-2)}
+.opts input{accent-color:var(--wine)}
+.opts label.right{background:var(--ok-soft);border-color:var(--ok)}
+.opts label.wrong{background:#f8e3de;border-color:var(--wine)}
+.qfb{font-size:15px;margin:12px 0 0 54px;color:var(--muted);min-height:22px;font-style:italic}
+.score{font:500 12px/1 var(--mono);margin-top:18px;color:var(--wine);letter-spacing:.04em}
+.btn{background:var(--wine);color:#fff;font:500 12px/1 var(--mono);letter-spacing:.08em;padding:15px 22px;margin-top:12px;border-radius:2px}
+.btn:hover{background:var(--wine-deep)}
+
+/* Closing */
+.close{margin-top:64px;padding:52px 28px;background:var(--wine);color:#fbece8;text-align:center;position:relative;overflow:hidden}
+.close::before{content:"";position:absolute;inset:14px;border:1px solid rgba(243,206,199,.25);pointer-events:none}
+.close .lead{color:#fff;max-width:540px;margin:0 auto 16px;font-size:32px;line-height:1.18}
+.close p.sm{font-size:16px;color:#f2d6d0;max-width:460px;margin:0 auto}
+.close svg{width:70px;height:auto;margin:0 auto 18px}
+
+/* Footer */
+.foot{margin-top:110px;padding:0 0 80px}
+.foot-rule{height:14px;background:repeating-linear-gradient(90deg,var(--wine) 0 1px,transparent 1px 12px);border-top:1px solid var(--wine);border-bottom:1px solid var(--wine);opacity:.6;margin-bottom:46px}
+.foot-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:34px}
+.foot h4{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.foot h4::after{content:"";flex:1;height:1px;background:#e9cfc7}
+.src{list-style:none;counter-reset:s;display:grid;gap:14px}
+.src li{counter-increment:s;position:relative;padding-left:40px;font-size:15px;line-height:1.55}
+.src li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:0;font:500 12px/1.9 var(--mono);color:var(--wine);background:var(--blush);width:30px;text-align:center}
+.chips{display:grid;gap:10px}
+.chip{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #ead2cb;padding:10px 14px 10px 10px;font-size:15px}
+.chip i{font-style:normal;flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font:500 12px/1 var(--mono)}
+.chip:nth-child(3n+2) i{background:var(--gold)}
+.chip:nth-child(3n) i{background:var(--rose);color:var(--wine-deep)}
+.docente{margin-top:18px;padding:16px 18px;background:var(--gold-soft);border-left:4px solid var(--gold);font-family:var(--display);font-size:20px;line-height:1.3}
+.docente small{display:block;font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+
+.exp{cursor:pointer;border:0;transition:transform .2s,box-shadow .2s}
+.exp:hover{transform:translateY(-2px);box-shadow:0 18px 30px -14px rgba(61,12,25,.8)}
+.ficha{border:0;padding:0;background:transparent;max-width:min(580px,92vw);width:100%;color:var(--ink)}
+.ficha::backdrop{background:rgba(61,12,25,.62);backdrop-filter:blur(3px)}
+.ficha-in{background:var(--paper);padding:34px 30px 28px;position:relative;border-top:6px solid var(--wine);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.ficha-x{position:absolute;right:12px;top:14px;width:38px;height:38px;border-radius:50%;background:var(--blush);color:var(--wine);font-size:16px}
+.fk{font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.ficha h3{font-family:var(--display);font-weight:700;font-size:36px;line-height:1;margin:12px 0 18px;color:var(--wine)}
+.fdl{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ead2cb}
+.fdl div{padding:12px 14px 12px 0;border-bottom:1px solid #ead2cb}
+.fdl div:nth-child(even){padding-left:14px;border-left:1px solid #ead2cb}
+.fdl dt{font:500 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+.fdl dd{font-size:16px;line-height:1.4}
+.ficha h4{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:24px 0 10px}
+.fo{padding-left:20px;display:grid;gap:8px;font-size:16px;line-height:1.5}
+.fnote{font-size:14px;color:var(--muted);margin-top:14px}
+.fbtn{display:inline-block;margin-top:20px;background:var(--wine);color:#fff;font:500 12px/1 var(--mono);letter-spacing:.06em;padding:14px 18px;text-decoration:none}
+.fbtn:hover{background:var(--wine-deep)}
+@media (max-width:640px){.fdl{grid-template-columns:1fr}.fdl div:nth-child(even){padding-left:0;border-left:0}
+  body{font-size:17px}
+  .wrap{padding:0 20px 0 56px}
+  section::before{left:-56px}
+  .parties,.flips,.tiles,.foot-grid,.sliders{grid-template-columns:1fr}
+  .seats{grid-template-columns:repeat(4,1fr);row-gap:18px}
+  .meter{grid-template-columns:repeat(7,1fr)}
+  .orders,.steps,.pcards,.law-mini{grid-template-columns:1fr}
+  .opts,.qfb{margin-left:0}
+  .qhead{flex-direction:column;gap:10px}
+  .age-big{font-size:96px}
+  .res{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .party .n{font-size:64px}
+  .pc{min-height:0}
+}
+</style>
+</head>
+<body>
+
+<div class="ruler" aria-hidden="true"><div class="fill" id="fill"></div></div>
+
+<main class="wrap">
+
+<header class="hero">
+  <svg class="bow" viewBox="0 0 200 124" aria-hidden="true">
+    <path d="M100 62 C70 18 18 6 20 44 C22 74 74 72 100 62Z" fill="#6b1a2e"/>
+    <path d="M100 62 C130 18 182 6 180 44 C178 74 126 72 100 62Z" fill="#8a2a40"/>
+    <path d="M96 66 L76 122 L88 119 L100 76Z" fill="#3d0c19"/>
+    <path d="M104 66 L124 122 L112 119 L100 76Z" fill="#3d0c19"/>
+    <circle cx="100" cy="62" r="11" fill="#e3a09b"/>
+    <circle cx="100" cy="62" r="5" fill="#6b1a2e"/>
+  </svg>
+  <div class="kick"><span class="k1">Derecho Constitucional</span><span class="k2">Universidad Nacional de Trujillo</span><span class="k3">2026</span></div>
+  <h1>Gestación <em>subrogada</em> en el Perú</h1>
+  <p class="lede">Una niña inscrita con un apellido que no reflejaba su familia, y un caso real que llegó hasta el Tribunal Constitucional.</p>
+  <button class="exp" id="expBtn" type="button" aria-haspopup="dialog"><small>Expediente · toca para ver la ficha</small>N.º 01367-2019-PA/TC<em>Sentencia 176/2025</em></button>
+
+  <svg class="hero-art" viewBox="0 0 520 170" aria-hidden="true">
+    <rect x="0" y="120" width="520" height="2" fill="#6b1a2e"/>
+    <g fill="#6b1a2e">
+      <rect x="0" y="100" width="2" height="20"/><rect x="26" y="108" width="1.5" height="12"/><rect x="52" y="108" width="1.5" height="12"/>
+      <rect x="78" y="100" width="2" height="20"/><rect x="104" y="108" width="1.5" height="12"/><rect x="130" y="108" width="1.5" height="12"/>
+      <rect x="156" y="100" width="2" height="20"/><rect x="182" y="108" width="1.5" height="12"/><rect x="208" y="108" width="1.5" height="12"/>
+      <rect x="234" y="100" width="2" height="20"/><rect x="260" y="108" width="1.5" height="12"/><rect x="286" y="108" width="1.5" height="12"/>
+      <rect x="312" y="100" width="2" height="20"/><rect x="338" y="108" width="1.5" height="12"/><rect x="364" y="108" width="1.5" height="12"/>
+      <rect x="390" y="100" width="2" height="20"/><rect x="416" y="108" width="1.5" height="12"/><rect x="442" y="108" width="1.5" height="12"/>
+      <rect x="468" y="100" width="2" height="20"/><rect x="494" y="108" width="1.5" height="12"/>
+    </g>
+    <path d="M260 14 C300 14 330 40 330 78 C330 104 310 118 282 120 L238 120 C210 118 190 104 190 78 C190 40 220 14 260 14Z" fill="#f5dcd5"/>
+    <path d="M262 46 C276 40 292 46 292 62 C292 84 268 92 262 108 C256 92 232 84 232 62 C232 46 248 40 262 46Z" fill="#e3a09b"/>
+    <path d="M250 74 C250 66 258 62 262 68 C266 62 274 66 274 74" stroke="#6b1a2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <text x="260" y="152" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="20" fill="#3d0c19">Filiación · identidad · interés superior</text>
+  </svg>
+
+  <nav class="index" aria-label="Secciones">
+    <a href="#corazon">Corazón</a>
+    <a href="#caso">01 Caso</a>
+    <a href="#conceptos">02 Conceptos</a>
+    <a href="#fallo">03 Fallo</a>
+    <a href="#test">04 Test</a>
+    <a href="#postura">05 Postura</a>
+    <a href="#propuesta">06 Propuesta</a>
+    <a href="#quiz">07 Quiz</a>
+  </nav>
+  <p class="hint">Toca, desliza y explora cada sección</p>
+</header>
+
+<!-- CORAZÓN -->
+<section id="corazon" class="heart-zone">
+  <span class="sec-label">Lo que nos importa</span>
+  <h2>Un niño, <em>tres</em> derechos</h2>
+  <button class="heart-btn" id="heart" type="button" aria-describedby="heartTap">
+    <svg viewBox="0 0 230 210" aria-hidden="true">
+      <path d="M115 196 C40 140 8 100 8 62 C8 30 32 10 62 10 C86 10 104 24 115 44 C126 24 144 10 168 10 C198 10 222 30 222 62 C222 100 190 140 115 196Z" fill="#e3a09b"/>
+      <path d="M115 176 C58 132 34 102 34 72 C34 48 50 34 70 34 C88 34 104 46 115 62 C126 46 142 34 160 34 C180 34 196 48 196 72 C196 102 172 132 115 176Z" fill="#f5dcd5"/>
+      <g fill="none" stroke="#6b1a2e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M82 118 C82 100 96 92 106 98 C114 103 112 114 104 116 C96 118 96 108 102 106"/>
+        <path d="M110 104 C122 92 140 96 146 110 C150 120 142 132 126 132 C112 132 106 120 110 104Z"/>
+        <path d="M74 136 C84 146 100 150 118 146"/>
+      </g>
+      <circle cx="136" cy="112" r="2.2" fill="#6b1a2e"/>
+    </svg>
+    <span class="tap" id="heartTap">toca el corazón</span>
+  </button>
+  <div class="heart-reveal" aria-live="polite">
+    <span class="word" id="w1">Filiación</span>
+    <span class="word" id="w2">Identidad</span>
+    <span class="word" id="w3">Interés superior</span>
+    <p class="msg" id="heartMsg">Ningún vacío legal debería recaer sobre un niño. Por eso proponemos regular, con garantías para la gestante, los padres y el niño.</p>
+  </div>
+</section>
+
+<!-- 01 CASO -->
+<section id="caso">
+  <div class="sec-head">
+    <span class="sec-label">01 · Caso</span>
+    <h2>Una niña, un registro y <em>nueve años</em> de espera</h2>
+  </div>
+  <figure class="art"><svg viewBox="0 0 640 140" role="img" aria-label="Regla que marca el crecimiento de LV"><rect x="0" y="92" width="640" height="2" fill="#6b1a2e"/><path d="M0 92V70M20 92V84M40 92V76M60 92V84M80 92V70M100 92V84M120 92V76M140 92V84M160 92V70M180 92V84M200 92V76M220 92V84M240 92V70M260 92V84M280 92V76M300 92V84M320 92V70M340 92V84M360 92V76M380 92V84M400 92V70M420 92V84M440 92V76M460 92V84M480 92V70M500 92V84M520 92V76M540 92V84M560 92V70M580 92V84M600 92V76M620 92V84M640 92V70" stroke="#6b1a2e" stroke-width="1.5"/><rect x="120" y="30" width="240" height="62" fill="#f5dcd5"/><circle cx="400" cy="92" r="6" fill="#a9803a"/><text x="400" y="62" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="40" fill="#6b1a2e">9</text><text x="400" y="120" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="#7a5b60">AÑOS EN LA SENTENCIA</text></svg></figure>
+
+  <div class="tl-card">
+    <div class="track-wrap">
+      <div class="track" id="track">
+        <div class="prog" id="prog"></div>
+        <button class="dot" type="button" data-y="2016" style="left:0%" aria-pressed="true" aria-label="Nace LV, 2016"><span>2016</span></button>
+        <button class="dot" type="button" data-y="2017" style="left:11.11%" aria-pressed="false" aria-label="Demanda, 2017"><span>2017</span></button>
+        <button class="dot" type="button" data-y="2025" style="left:100%" aria-pressed="false" aria-label="Sentencia, 2025"><span>2025</span></button>
+      </div>
+      <div class="dot-ticks"></div>
+    </div>
+    <div class="age-row">
+      <div class="age-big"><span id="age">0</span><small>AÑOS (APROX.)</small></div>
+      <div class="yr" id="yr">2016</div>
+    </div>
+    <p class="stage" id="stage" aria-live="polite"></p>
+    <input type="range" id="timeRange" min="2016" max="2025" step="1" value="2016" aria-label="Año">
+  </div>
+
+  <div class="parties">
+    <div class="party p-a">
+      <span class="n">1</span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+      <span class="tag">Padres de intención</span>
+      <h3>CRLR y NDZV</h3>
+      <p>Tenían voluntad de ser padres y convivían con la niña, aunque no aportaron gametos.</p>
+    </div>
+    <div class="party p-b">
+      <span class="n">2</span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg></div>
+      <span class="tag">Gestante</span>
+      <h3>ZPR</h3>
+      <p>Gestó a título gratuito y no aportó material genético.</p>
+    </div>
+    <div class="party p-c">
+      <span class="n">3</span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 12C9 6 4 6 4 9s5 3 8 3c3 0 8 0 8 3s-5 3-8-3z"/></svg></div>
+      <span class="tag">Niña</span>
+      <h3>LV</h3>
+      <p>Nació el 15 de febrero de 2016. Su apellido inscrito no reflejaba su familia.</p>
+    </div>
+    <div class="party p-d">
+      <span class="n">4</span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
+      <span class="tag">Demandado</span>
+      <h3>RENIEC</h3>
+      <p>Aplicó el criterio de que la madre es quien da a luz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 CONCEPTOS -->
+<section id="conceptos">
+  <div class="sec-head">
+    <span class="sec-label">02 · Conceptos</span>
+    <h2>Cinco ideas que <em>sostienen</em> el caso</h2>
+  </div>
+  <figure class="art"><svg viewBox="0 0 640 170" role="img" aria-label="Tarjetas de conceptos"><g transform="rotate(-14 320 165)"><rect x="250" y="26" width="140" height="120" rx="8" fill="#fff" stroke="#6b1a2e" stroke-width="1.5"/></g><g transform="rotate(-7 320 165)"><rect x="250" y="26" width="140" height="120" rx="8" fill="#f5dcd5" stroke="#6b1a2e" stroke-width="1.5"/></g><g transform="rotate(0 320 165)"><rect x="250" y="26" width="140" height="120" rx="8" fill="#6b1a2e"/><text x="320" y="92" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="26" fill="#f5dcd5">Filiación</text></g><g transform="rotate(7 320 165)"><rect x="250" y="26" width="140" height="120" rx="8" fill="#fff" stroke="#6b1a2e" stroke-width="1.5"/></g><g transform="rotate(14 320 165)"><rect x="250" y="26" width="140" height="120" rx="8" fill="#f5dcd5" stroke="#6b1a2e" stroke-width="1.5"/></g></svg></figure>
+  <p class="flips-hint">Toca una tarjeta para ver cómo se aplica en el caso</p>
+  <div class="flips">
+    <button class="flip" type="button" aria-pressed="false"><div class="inner">
+      <div class="face front"><small>01</small><b>Filiación</b><span>Vínculo jurídico entre padres e hijos.</span></div>
+      <div class="face back"><small>En el caso</small><p>Quién figuraba legalmente como padre o madre de LV era el centro de la disputa.</p></div>
+    </div></button>
+    <button class="flip" type="button" aria-pressed="false"><div class="inner">
+      <div class="face front"><small>02</small><b>Mater semper certa est</b><span>La madre es quien da a luz.</span></div>
+      <div class="face back"><small>En el caso</small><p>Fue el criterio de RENIEC: ZPR dio a luz, aunque no aportó material genético.</p></div>
+    </div></button>
+    <button class="flip" type="button" aria-pressed="false"><div class="inner">
+      <div class="face front"><small>03</small><b>Voluntad procreacional</b><span>El deseo de ser padres y asumir la crianza.</span></div>
+      <div class="face back"><small>En el caso</small><p>CRLR y NDZV la invocaron para pedir la filiación, aunque la norma no la reconoce como fuente general.</p></div>
+    </div></button>
+    <button class="flip" type="button" aria-pressed="false"><div class="inner">
+      <div class="face front"><small>04</small><b>Identidad</b><span>Reconocimiento conforme a la realidad familiar.</span></div>
+      <div class="face back"><small>En el caso</small><p>El apellido inscrito no reflejaba la vida familiar de LV, y eso afectaba su identidad.</p></div>
+    </div></button>
+    <button class="flip" type="button" aria-pressed="false"><div class="inner">
+      <div class="face front"><small>05</small><b>Interés superior del niño</b><span>Prioridad integral de sus derechos.</span></div>
+      <div class="face back"><small>En el caso</small><p>Llevó al Tribunal a ordenar las correcciones, para que LV no cargue con el vacío legal.</p></div>
+    </div></button>
+  </div>
+</section>
+
+<!-- 03 FALLO -->
+<section id="fallo">
+  <div class="sec-head">
+    <span class="sec-label">03 · Fallo</span>
+    <h2>Quién votó <em>qué</em></h2>
+  </div>
+  <figure class="art"><svg viewBox="0 0 640 150" role="img" aria-label="Siete votos, cuatro en el núcleo común"><g><circle cx="60" cy="75" r="34" fill="#a9803a"/><circle cx="146" cy="75" r="34" fill="#a9803a"/><circle cx="232" cy="75" r="34" fill="#a9803a"/><circle cx="318" cy="75" r="34" fill="#a9803a"/><circle cx="404" cy="75" r="34" fill="#f5dcd5" stroke="#6b1a2e" stroke-width="1.5"/><circle cx="490" cy="75" r="34" fill="#f5dcd5" stroke="#6b1a2e" stroke-width="1.5"/><circle cx="576" cy="75" r="34" fill="#f5dcd5" stroke="#6b1a2e" stroke-width="1.5"/></g><text x="189" y="130" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="#7a5b60">NÚCLEO COMÚN · 4</text><text x="533" y="130" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="#7a5b60">VOTOS DISTINTOS · 3</text></svg></figure>
+  <div class="seats" id="seats" role="group" aria-label="Magistrados"></div>
+  <div class="meter" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+  <p class="meter-cap">4 de 7 magistrados en el núcleo común de la razón de relatoría</p>
+  <div class="readout" id="readout" aria-live="polite"></div>
+  <ul class="orders">
+    <li><b>01</b>Anular las resoluciones de RENIEC que negaban inscribir a LV como hija de CRLR.</li>
+    <li><b>02</b>Corregir el apellido materno: LV Zamudio López, no Zamudio Pozo.</li>
+    <li><b>03</b>No corresponde pagar costos procesales.</li>
+  </ul>
+  <p class="note">El fallo no autoriza la gestación subrogada en general. Se limita al caso concreto de LV.</p>
+</section>
+
+<!-- 04 TEST -->
+<section id="test">
+  <div class="sec-head">
+    <span class="sec-label">04 · Test</span>
+    <h2>Test de <em>proporcionalidad</em></h2>
+  </div>
+  <div class="balance-panel">
+    <svg class="scale" viewBox="0 0 400 240" role="img" aria-label="Balanza de ponderación">
+      <defs>
+        <linearGradient id="gWood" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8a2a40"/><stop offset=".5" stop-color="#6b1a2e"/><stop offset="1" stop-color="#3d0c19"/></linearGradient>
+        <linearGradient id="gPanL" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5dcd5"/><stop offset="1" stop-color="#e3a09b"/></linearGradient>
+        <linearGradient id="gPanR" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8a2a40"/><stop offset="1" stop-color="#3d0c19"/></linearGradient>
+      </defs>
+      <ellipse cx="200" cy="222" rx="112" ry="10" fill="#e3a09b" opacity=".35"/>
+      <rect x="130" y="206" width="140" height="14" rx="7" fill="url(#gWood)"/>
+      <rect x="186" y="150" width="28" height="60" fill="url(#gWood)"/>
+      <rect x="194" y="52" width="12" height="104" rx="4" fill="url(#gWood)"/>
+      <g id="beam">
+        <rect x="46" y="46" width="308" height="9" rx="4.5" fill="url(#gWood)"/>
+        <circle cx="200" cy="50" r="11" fill="#a9803a"/>
+        <circle cx="200" cy="50" r="4" fill="#f2e6cc"/>
+        <circle cx="50" cy="50" r="6" fill="#a9803a"/>
+        <circle cx="350" cy="50" r="6" fill="#a9803a"/>
+        <path d="M50 50 L24 128 M50 50 L76 128" stroke="#7a5b60" stroke-width="1.6" fill="none"/>
+        <path d="M22 128 H78 Q74 162 50 162 Q26 162 22 128Z" fill="url(#gPanL)" stroke="#6b1a2e" stroke-width="1.2"/>
+        <path d="M350 50 L324 128 M350 50 L376 128" stroke="#7a5b60" stroke-width="1.6" fill="none"/>
+        <path d="M322 128 H378 Q374 162 350 162 Q326 162 322 128Z" fill="url(#gPanR)" stroke="#3d0c19" stroke-width="1.2"/>
+      </g>
+    </svg>
+    <div class="pans">
+      <div class="pan-lbl">Beneficio registral<b id="benBig">4</b></div>
+      <div class="pan-lbl r">Daño a la niña<b id="perjBig">8</b></div>
+    </div>
+    <div class="sliders">
+      <div>
+        <label for="ben">Beneficio registral</label>
+        <input type="range" id="ben" min="0" max="10" value="4">
+      </div>
+      <div>
+        <label for="perj">Daño a la niña</label>
+        <input type="range" id="perj" class="rose" min="0" max="10" value="8">
+      </div>
+    </div>
+    <p class="pill" id="scaleMsg" aria-live="polite"></p>
+    <p class="disclaimer">Ilustración de la ponderación. Mueve los valores para ver cómo cambia el resultado.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+      <h3>Idoneidad</h3>
+      <p>El parto era un dato comprobable y daba seguridad al registro.</p>
+      <span class="verdict yes">CUMPLE</span>
+    </div>
+    <div class="step">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+      <h3>Necesidad</h3>
+      <p>Existían alternativas menos lesivas, como revisar cada caso con el ADN y los informes.</p>
+      <span class="verdict no">NO CUMPLE</span>
+    </div>
+    <div class="step">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+      <h3>Proporcionalidad estricta</h3>
+      <p>El daño a la niña, que no se reflejaba en su hogar, pesaba más que el beneficio registral.</p>
+      <span class="verdict no">NO CUMPLE</span>
+    </div>
+  </div>
+</section>
+
+<!-- 05 POSTURA -->
+<section id="postura">
+  <div class="sec-head">
+    <span class="sec-label">05 · Postura</span>
+    <h2>Nuestra <em>postura</em></h2>
+  </div>
+  <figure class="art"><svg viewBox="0 0 640 150" role="img" aria-label="Columnas que sostienen la postura"><polygon points="130,44 320,10 510,44" fill="#f5dcd5" stroke="#6b1a2e" stroke-width="1.5"/><rect x="150" y="46" width="340" height="8" fill="#6b1a2e"/><rect x="184" y="58" width="32" height="66" fill="#6b1a2e"/><rect x="304" y="58" width="32" height="66" fill="#6b1a2e"/><rect x="424" y="58" width="32" height="66" fill="#6b1a2e"/><rect x="170" y="124" width="300" height="10" fill="#6b1a2e"/></svg></figure>
+  <div class="pcards">
+    <article class="pc a">
+      <span class="big-n">1</span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Solo con imposibilidad médica</h3>
+      <p>La técnica debe reservarse a quien acredite que no puede gestar, con diagnóstico y verificación previa.</p>
+    </article>
+    <article class="pc b">
+      <span class="big-n">2</span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+      <h3>Gratuita y altruista</h3>
+      <p>Sin dinero de por medio, el cuerpo de la mujer no se convierte en mercancía y se previene la trata.</p>
+    </article>
+    <article class="pc c">
+      <span class="big-n">3</span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M7 7l-3 6h6zM17 7l-3 6h6z"/></svg></div>
+      <h3>Regular, no prohibir</h3>
+      <p>El silencio normativo deja en desprotección a médicos, familias y niños. Prohibir empuja la práctica a la informalidad.</p>
+    </article>
+  </div>
+</section>
+
+<!-- 06 PROPUESTA -->
+<section id="propuesta">
+  <div class="sec-head">
+    <span class="sec-label">06 · Propuesta</span>
+    <h2>¿Este caso <em>cabría</em> en la ley?</h2>
+  </div>
+  <figure class="art"><svg viewBox="0 0 640 150" role="img" aria-label="Hoja de propuesta con sello"><rect x="236" y="12" width="168" height="126" fill="#fff" stroke="#6b1a2e" stroke-width="1.5"/><path d="M262 42H378M262 60H378M262 78H350M262 96H360" stroke="#e3a09b" stroke-width="3"/><circle cx="380" cy="104" r="26" fill="none" stroke="#a9803a" stroke-width="2.5"/><text x="380" y="108" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="#a9803a">ART. 7</text></svg></figure>
+  <p class="muted" style="margin-bottom:18px">Toca los supuestos que se cumplan. La propuesta solo regula la modalidad gestacional y altruista.</p>
+  <div class="tiles" id="checks">
+    <label class="tile"><input type="checkbox" data-r="imposibilidad"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3v6l-5 9a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-9V3M8 3h8"/></svg></span><span>Imposibilidad médica comprobada para gestar</span><span class="sw"></span></label>
+    <label class="tile"><input type="checkbox" data-r="gratuidad"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M16 7H10a2.5 2.5 0 0 0 0 5h4a2.5 2.5 0 0 1 0 5H8"/></svg></span><span>Acuerdo gratuito, con gastos documentados y compensación con tope</span><span class="sw"></span></label>
+    <label class="tile"><input type="checkbox" data-r="gestante"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg></span><span>La gestante tiene entre 18 y 40 años y buena salud certificada</span><span class="sw"></span></label>
+    <label class="tile"><input type="checkbox" data-r="genetico"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg></span><span>La gestante no aporta material genético</span><span class="sw"></span></label>
+    <label class="tile"><input type="checkbox" data-r="residencia"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span><span>Los comitentes tienen 12 meses de residencia y evaluación psicológica favorable</span><span class="sw"></span></label>
+    <label class="tile"><input type="checkbox" data-r="comision"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M5 7h14M7 7l-3 6h6zM17 7l-3 6h6z"/></svg></span><span>La Comisión Evaluadora verifica todo antes de la transferencia</span><span class="sw"></span></label>
+  </div>
+  <div class="res" id="resBox" aria-live="polite">
+    <div class="badge" id="badge">Pendiente</div>
+    <div><h3 id="resTitle">Marca los supuestos</h3><p id="resText">El resultado se actualiza a medida que marcas.</p></div>
+  </div>
+  <div class="law-mini">
+    <div><code>ART. 7 · LGS</code>Excepción a la exigencia de que la madre genética y la gestante sean la misma persona.</div>
+    <div><code>ART. 409-A · CC</code>Filiación a favor de los padres de intención desde el nacimiento.</div>
+    <div><code>PARTIDA</code>Neutra. Los datos de la gestante y de los donantes quedan reservados.</div>
+    <div><code>REVISIÓN</code>La ley se revisa a los cinco años de su entrada en vigencia.</div>
+  </div>
+  <p class="disc2">Ejercicio académico. No reemplaza asesoría legal.</p>
+</section>
+
+<!-- 07 QUIZ -->
+<section id="quiz">
+  <div class="sec-head">
+    <span class="sec-label">07 · Quiz</span>
+    <h2>Pon a prueba <em>tu lectura</em></h2>
+  </div>
+  <figure class="art"><svg viewBox="0 0 640 130" role="img" aria-label="Tres preguntas"><circle cx="200" cy="65" r="48" fill="#f5dcd5"/><circle cx="320" cy="65" r="48" fill="#6b1a2e"/><circle cx="440" cy="65" r="48" fill="#a9803a"/><text x="200" y="82" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="52" fill="#6b1a2e">?</text><text x="320" y="82" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="52" fill="#f5dcd5">?</text><text x="440" y="82" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="52" fill="#fff">?</text></svg></figure>
+  <div class="quiz">
+    <div class="q" data-correct="1">
+      <div class="qhead"><span class="qn">1</span><p class="qt">¿Qué criterio usó RENIEC para atribuir la maternidad?</p></div>
+      <div class="opts">
+        <label><input type="radio" name="q1" value="0"> Voluntad procreacional</label>
+        <label><input type="radio" name="q1" value="1"> Mater semper certa est</label>
+        <label><input type="radio" name="q1" value="2"> Interés superior del niño</label>
+      </div>
+      <p class="qfb"></p>
+    </div>
+    <div class="q" data-correct="1">
+      <div class="qhead"><span class="qn">2</span><p class="qt">¿Cuántos magistrados coincidieron en el núcleo común?</p></div>
+      <div class="opts">
+        <label><input type="radio" name="q2" value="0"> Tres</label>
+        <label><input type="radio" name="q2" value="1"> Cuatro</label>
+        <label><input type="radio" name="q2" value="2"> Seis</label>
+      </div>
+      <p class="qfb"></p>
+    </div>
+    <div class="q" data-correct="2">
+      <div class="qhead"><span class="qn">3</span><p class="qt">¿Qué modelo de gratuidad propone el grupo?</p></div>
+      <div class="opts">
+        <label><input type="radio" name="q3" value="0"> Compensación sin límite</label>
+        <label><input type="radio" name="q3" value="1"> Prohibir cualquier gasto</label>
+        <label><input type="radio" name="q3" value="2"> Sin pago, con reembolso documentado y tope</label>
+      </div>
+      <p class="qfb"></p>
+    </div>
+  </div>
+  <p class="score" id="score">Respondidas: 0 de 3</p>
+  <button class="btn" id="checkQuiz" type="button">REVISAR RESPUESTAS</button>
+</section>
+
+<section class="close" id="conclusion">
+  <svg viewBox="0 0 200 124" aria-hidden="true">
+    <path d="M100 62 C70 18 18 6 20 44 C22 74 74 72 100 62Z" fill="#e3a09b"/>
+    <path d="M100 62 C130 18 182 6 180 44 C178 74 126 72 100 62Z" fill="#f5dcd5"/>
+    <path d="M96 66 L76 122 L88 119 L100 76Z" fill="#a9803a"/>
+    <path d="M104 66 L124 122 L112 119 L100 76Z" fill="#a9803a"/>
+    <circle cx="100" cy="62" r="11" fill="#a9803a"/>
+  </svg>
+  <p class="lead">No se trata de estar a favor o en contra de la técnica. Se trata de que ningún niño pague con su historia los silencios de la ley.</p>
+  <p class="sm">Ningún niño elige cómo llega al mundo, pero todos merecen un nombre que los reconozca.</p>
+</section>
+
+</main>
+
+<dialog id="ficha" class="ficha" aria-labelledby="fichaT">
+  <div class="ficha-in">
+    <button class="ficha-x" id="fichaClose" type="button" aria-label="Cerrar ficha">✕</button>
+    <p class="fk">Tribunal Constitucional del Perú · Pleno</p>
+    <h3 id="fichaT">Expediente N.º 01367-2019-PA/TC</h3>
+    <dl class="fdl">
+      <div><dt>Sede</dt><dd>Lima</dd></div>
+      <div><dt>Proceso</dt><dd>Amparo, CRLR y otros contra RENIEC</dd></div>
+      <div><dt>Sentencia</dt><dd>176/2025, Pleno del 30 de junio de 2025</dd></div>
+      <div><dt>Ponente</dt><dd>Domínguez Haro</dd></div>
+      <div><dt>Fallo</dt><dd>Fundada en parte</dd></div>
+      <div><dt>Votos</dt><dd>4 conformes en el núcleo común, de 7</dd></div>
+    </dl>
+    <h4>Decisión</h4>
+    <ol class="fo">
+      <li>Declarar nulas las resoluciones de RENIEC que impedían inscribir a LV como hija de CRLR.</li>
+      <li>Ordenar la rectificación del apellido: LV Zamudio López, y no Zamudio Pozo.</li>
+      <li>No corresponde pagar costos procesales.</li>
+    </ol>
+    <p class="fnote">Fuente: razón de relatoría de la Sentencia 176/2025.</p>
+    <a class="fbtn" href="https://www.tc.gob.pe/jurisprudencia/2025/01367-2019-AA.pdf" target="_blank" rel="noopener">Ver la sentencia completa en tc.gob.pe</a>
+  </div>
+</dialog>
+
+<footer class="wrap foot">
+  <div class="foot-rule" aria-hidden="true"></div>
+  <div class="foot-grid">
+    <div>
+      <h4>Fuentes</h4>
+      <ol class="src">
+        <li>Tribunal Constitucional del Perú (2025). Sentencia 176/2025, Expediente N.º 01367-2019-PA/TC.</li>
+        <li>Ley N.º 26842, Ley General de Salud (1997), art. 7.</li>
+        <li>Ley N.º 30466 (2016), parámetros del interés superior del niño.</li>
+        <li>Corte IDH (2012), párrafos 289 y 293.</li>
+        <li>Tena Mucha (2022); Siverino Bavio (2025); Ortiz Muñoz y Menacho Ulloa (2024).</li>
+      </ol>
+    </div>
+    <div>
+      <h4>Equipo</h4>
+      <div class="chips">
+        <div class="chip"><i>AR</i>Aguirre Rodríguez, Rivaldo Manciny</div>
+        <div class="chip"><i>AA</i>Avalos Alfaro, Parys Jareth</div>
+        <div class="chip"><i>CV</i>Córdova Villegas, Treycy Valeria</div>
+        <div class="chip"><i>GS</i>García Sánchez, Rosangela Giselle</div>
+        <div class="chip"><i>GP</i>Guevara Peña, Glendy Jhoana</div>
+        <div class="chip"><i>VB</i>Villar Beltrán, Tiara Madeley</div>
+      </div>
+      <p class="docente"><small>Docente</small>Oswaldo Zavala Blas</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Ruler: labels and scroll fill */
+  var r=document.querySelector('.ruler'), fill=document.getElementById('fill');
+  for(var i=0;i<=15;i++){
+    var s=document.createElement('span');
+    s.className='mark'; s.style.top=(4+i*(92/15))+'%'; s.textContent=i; r.appendChild(s);
+  }
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    fill.style.height=(h>0?(scrollY/h)*100:0)+'%';
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* Heart */
+  var heart=document.getElementById('heart'), tap=document.getElementById('heartTap'),
+      words=[document.getElementById('w1'),document.getElementById('w2'),document.getElementById('w3')],
+      msg=document.getElementById('heartMsg'), open=false;
+  heart.addEventListener('click',function(e){
+    heart.classList.remove('beat'); void heart.offsetWidth; heart.classList.add('beat');
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      for(var k=0;k<8;k++){
+        var b=document.createElement('span');
+        b.className='burst'; b.textContent='♥';
+        b.style.left=(e.clientX+(Math.random()*120-60))+'px';
+        b.style.top=(e.clientY-10)+'px';
+        b.style.setProperty('--dx',(Math.random()*80-40)+'px');
+        b.style.animationDelay=(k*0.05)+'s';
+        document.body.appendChild(b);
+        setTimeout(function(el){return function(){el.remove();};}(b),1800);
+      }
+    }
+    open=!open;
+    words.forEach(function(w,j){ setTimeout(function(){ w.classList.toggle('on',open); }, open? j*260 : 0); });
+    msg.classList.toggle('on',open);
+    tap.textContent=open?'toca otra vez para cerrar':'toca el corazón';
+  });
+
+  /* 01 Timeline */
+  var range=document.getElementById('timeRange'), yrEl=document.getElementById('yr'),
+      ageEl=document.getElementById('age'), stageEl=document.getElementById('stage'),
+      prog=document.getElementById('prog'), dots=document.querySelectorAll('.dot');
+  var stages={
+    2016:'<strong>Nace LV.</strong> La inscripción sale con el apellido de la gestante, Zamudio Pozo.',
+    2017:'<strong>Demanda de amparo</strong> contra RENIEC, admitida el 20 de febrero.'
+  };
+  for(var y=2018;y<=2024;y++){ stages[y]='Espera en el proceso constitucional. La niña sigue inscrita sin reflejar su familia.'; }
+  stages[2025]='<strong>Sentencia 176/2025</strong>, fundada en parte. La niña tiene 9 años.';
+  function setYear(v){
+    v=+v;
+    yrEl.textContent=v;
+    ageEl.textContent=v-2016;
+    stageEl.innerHTML=stages[v];
+    var pct=(v-2016)/9*100;
+    prog.style.width=pct+'%';
+    range.style.setProperty('--p',pct+'%');
+    dots.forEach(function(d){ d.setAttribute('aria-pressed', d.dataset.y==String(v)?'true':'false'); });
+  }
+  range.addEventListener('input',function(){setYear(range.value);});
+  dots.forEach(function(d){ d.addEventListener('click',function(){ range.value=d.dataset.y; setYear(d.dataset.y); }); });
+  setYear(2016);
+
+  /* 03 Flip cards */
+  document.querySelectorAll('.flip').forEach(function(f){
+    f.addEventListener('click',function(){ f.setAttribute('aria-pressed', f.getAttribute('aria-pressed')==='true'?'false':'true'); });
+  });
+
+  /* 04 Votes */
+  var magis=[
+    {n:'Domínguez',full:'Domínguez Haro',ini:'DH',core:true,t:'Declaró fundada la demanda en todos sus extremos, incluida la exhortación al Congreso.'},
+    {n:'Morales',full:'Morales Saravia',ini:'MS',core:true,t:'Declaró fundada la demanda en todos sus extremos, incluida la exhortación al Congreso.'},
+    {n:'Ochoa',full:'Ochoa Cardich',ini:'OC',core:true,t:'Fundada en todos los extremos. Sostuvo que seguir sin regulación sería cada vez más riesgoso.'},
+    {n:'Hernández',full:'Hernández Chávez',ini:'HC',core:true,t:'Fundada solo en el interés superior del niño, la nulidad de resoluciones y la rectificación del apellido.'},
+    {n:'Pacheco',full:'Pacheco Zerga',ini:'PZ',core:false,t:'Se apartó del sentido estimatorio. Propuso exhortar al Congreso y sancionar el incumplimiento del artículo 7.'},
+    {n:'Gutiérrez',full:'Gutiérrez Ticse',ini:'GT',core:false,t:'Se apartó del sentido estimatorio. Propuso la intervención del Inabif para verificar el bienestar de LV.'},
+    {n:'Monteagudo',full:'Monteagudo Valdez',ini:'MV',core:false,t:'Se apartó del sentido estimatorio. Defendió la adopción como vía para la niña.'}
+  ];
+  var seats=document.getElementById('seats'), ro=document.getElementById('readout');
+  function showMagi(idx){
+    var m=magis[idx];
+    seats.querySelectorAll('.seat').forEach(function(b,j){ b.setAttribute('aria-pressed', j===idx?'true':'false'); });
+    ro.innerHTML='<span class="k">'+(m.core?'Núcleo común':'Voto distinto')+'</span><h3>'+m.full+'</h3><p>'+m.t+'</p>';
+  }
+  magis.forEach(function(m,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='seat'+(m.core?' core':'');
+    b.setAttribute('aria-pressed','false');
+    b.innerHTML='<span class="ini">'+m.ini+'</span><span class="nm">'+m.n+'</span>';
+    b.addEventListener('click',function(){ showMagi(i); });
+    seats.appendChild(b);
+  });
+  showMagi(0);
+
+  /* 05 Balance */
+  var ben=document.getElementById('ben'), perj=document.getElementById('perj'),
+      beam=document.getElementById('beam'), msg2=document.getElementById('scaleMsg'),
+      benBig=document.getElementById('benBig'), perjBig=document.getElementById('perjBig');
+  function drawScale(){
+    var b=+ben.value, p=+perj.value;
+    benBig.textContent=b; perjBig.textContent=p;
+    var ang=Math.max(-18,Math.min(18,(p-b)*2));
+    beam.style.transform='rotate('+ang+'deg)';
+    if(p>b){ msg2.className='pill heavy'; msg2.textContent='El daño pesa más: la medida no supera la proporcionalidad estricta.'; }
+    else if(p<b){ msg2.className='pill light'; msg2.textContent='El beneficio registral pesa más: en abstracto, la medida se sostendría.'; }
+    else { msg2.className='pill'; msg2.textContent='Empate: el resultado depende de las alternativas menos lesivas.'; }
+  }
+  ben.addEventListener('input',drawScale); perj.addEventListener('input',drawScale); drawScale();
+
+  /* 06 Checker */
+  var checks=document.querySelectorAll('#checks input'), resBox=document.getElementById('resBox'),
+      badge=document.getElementById('badge'), resTitle=document.getElementById('resTitle'), resText=document.getElementById('resText');
+  var labels={imposibilidad:'imposibilidad médica comprobada',gratuidad:'acuerdo gratuito',gestante:'requisitos de la gestante',genetico:'gestante sin material genético',residencia:'residencia y evaluación de los comitentes',comision:'verificación de la Comisión'};
+  function checkCase(){
+    var missing=[], total=checks.length;
+    checks.forEach(function(c){ if(!c.checked) missing.push(labels[c.dataset.r]); });
+    var done=total-missing.length;
+    if(done===0){
+      resBox.className='res'; badge.textContent='Pendiente';
+      resTitle.textContent='Marca los supuestos'; resText.textContent='El resultado se actualiza a medida que marcas.';
+    } else if(missing.length===0){
+      resBox.className='res ok'; badge.textContent='Cumple';
+      resTitle.textContent='Cumpliría los supuestos propuestos';
+      resText.textContent='El caso pasaría a la Comisión Evaluadora para su verificación final.';
+    } else {
+      resBox.className='res'; badge.textContent=done+' de '+total;
+      resTitle.textContent='Quedaría fuera de la propuesta';
+      resText.textContent='Faltan '+missing.length+' supuesto(s): '+missing.join('; ')+'.';
+    }
+  }
+  checks.forEach(function(c){ c.addEventListener('change',checkCase); }); checkCase();
+
+  /* Ficha del expediente */
+  var fd=document.getElementById('ficha'), fb=document.getElementById('expBtn');
+  fb.addEventListener('click',function(){ if(fd.showModal){ fd.showModal(); } else { fd.setAttribute('open',''); } });
+  document.getElementById('fichaClose').addEventListener('click',function(){ if(fd.close){ fd.close(); } else { fd.removeAttribute('open'); } });
+  fd.addEventListener('click',function(e){ if(e.target===fd){ fd.close(); } });
+
+  /* 07 Quiz */
+  var qs=document.querySelectorAll('.q');
+  function answered(){ var n=0; qs.forEach(function(q){ if(q.querySelector('input:checked')) n++; }); return n; }
+  document.querySelectorAll('.q input').forEach(function(inp){
+    inp.addEventListener('change',function(){ document.getElementById('score').textContent='Respondidas: '+answered()+' de 3'; });
+  });
+  document.getElementById('checkQuiz').addEventListener('click',function(){
+    var ok=0;
+    qs.forEach(function(q){
+      var correct=+q.dataset.correct, sel=q.querySelector('input:checked'), fb=q.querySelector('.qfb');
+      q.querySelectorAll('.opts label').forEach(function(l,idx){
+        l.classList.remove('right','wrong');
+        if(idx===correct) l.classList.add('right');
+        if(sel && +sel.value===idx && idx!==correct) l.classList.add('wrong');
+      });
+      if(!sel){ fb.textContent='Elige una respuesta.'; }
+      else if(+sel.value===correct){ ok++; fb.textContent='Correcto.'; }
+      else { fb.textContent='Revisa la sección correspondiente.'; }
+    });
+    document.getElementById('score').textContent='Aciertos: '+ok+' de 3';
+  });
+})();
+</script>
+</body>
+</html>
